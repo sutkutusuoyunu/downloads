@@ -4,271 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yorumlar — Süt Kutusu Oyunu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0a10;
-    --panel:#121218;
-    --panel-2:#16161e;
-    --line:#242430;
-    --text:#e8e8ec;
-    --text-dim:#8a8a97;
-    --text-faint:#5c5c68;
-    --grad-a:#22d3ee;
-    --grad-b:#6d5bf5;
-    --grad-c:#c084fc;
-    --grad-warm-a:#f43f3f;
-    --grad-warm-b:#f59e0b;
-    --grad-warm-c:#84cc16;
-    --danger:#f0554f;
-  }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    background-color:var(--bg);
-    background-image:linear-gradient(rgba(10,10,16,0.92), rgba(10,10,16,0.92)), url('background.png');
-    background-size:cover;
-    background-position:center;
-    background-attachment:fixed;
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
-    line-height:1.55;
-    position:relative;
-    overflow-x:hidden;
-  }
-  .wrap{max-width:700px;margin:0 auto;padding:36px 20px 90px;position:relative;z-index:1;}
-  .back{
-    font-size:13px; text-decoration:none; color:var(--text-dim);
-    display:inline-flex; align-items:center; gap:6px;
-  }
-  .back:hover{color:var(--text);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080810;color:#d8d8e0;font:15px/1.6 Inter,sans-serif}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,3s) ease-in-out infinite var(--delay,0s)}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.8}}
+a{color:#7fd4ff;text-decoration:none}a:hover{text-decoration:underline}
+.shell{position:relative;max-width:1100px;margin:20px auto;background:#202123;border:1px solid #34353a;border-radius:8px;overflow:hidden}
+header{text-align:center;padding:44px 16px;background:radial-gradient(ellipse at top,#2b1f4d,#0d0d18 70%)}
+header img{width:52px;height:52px}
+header img.banner{display:block;width:100%;height:auto;margin-top:20px;border:1px solid #38393f;border-radius:6px}
+h1{font:900 clamp(1.8rem,6vw,3.2rem)/1.2 "Cinzel Decorative",serif;background:linear-gradient(90deg,#ff4d4d,#ff9900,#ffe600,#44ff88,#00cfff,#9944ff,#ff44cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{display:flex;flex-wrap:wrap;align-items:center;background:#2c2d31;padding:0 8px;border-top:3px solid #9944ff}
+.bar>a{color:#eee;padding:11px 13px;font:600 .85rem Cinzel,serif}
+.bar>a:hover,.bar>a[aria-current]{background:#202123;text-decoration:none}
+#account{margin-left:auto;padding:6px}
+#userPill{display:none;align-items:center;gap:8px}#userPill.show{display:flex}
+#userPill img{width:26px;height:26px;border-radius:50%}
+button{font:inherit;font-size:.8rem;color:inherit;background:#3a3b41;border:0;border-radius:5px;padding:4px 10px;cursor:pointer}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;padding:14px;align-items:start}
+.block{background:#27282c;border:1px solid #38393f;border-radius:6px;margin-bottom:14px;overflow:hidden}
+.block h2{font:700 .95rem Cinzel,serif;background:linear-gradient(90deg,#3b2a66,#2c2d31);padding:9px 14px;color:#fff}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid #38393f;color:inherit}
+a.row:hover{background:#303137;text-decoration:none}
+.row img{width:34px;height:34px;object-fit:contain}
+.row b{display:block;color:#fff}.row small{color:#a5a6b0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}
+.tags span{border:1px solid #55565e;border-radius:99px;padding:2px 10px;font-size:.75rem}
+footer{text-align:center;padding:14px;background:#2c2d31;font-size:.8rem}
+dialog{margin:auto}dialog button{color:#fff}
+:focus-visible{outline:2px solid #ffe600}
+@media(max-width:760px){main{grid-template-columns:1fr}.shell{margin:0;border-radius:0}}
 
-  header.hero{margin:34px 0 24px;}
-  .eyebrow{
-    margin:0;
-    font-size:12px;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-  }
+main{display:block}
+.hidden{display:none!important}
 
-  /* game info card */
-  .game-header{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:20px;
-    margin-bottom:18px;
-    display:grid;
-    grid-template-columns:120px 1fr;
-    gap:18px;
-    align-items:start;
-  }
-  .game-header-thumb{
-    width:120px;
-    height:80px;
-    border-radius:8px;
-    object-fit:cover;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    display:block;
-  }
-  .game-header-thumb.placeholder{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:var(--text-faint);
-    font-size:.65rem;
-    letter-spacing:1px;
-    text-transform:uppercase;
-  }
-  .game-header-title{
-    font-size:1.05rem;
-    font-weight:700;
-    color:var(--text);
-    margin-bottom:6px;
-  }
-  .game-header-desc{
-    font-size:.85rem;
-    color:var(--text-dim);
-    line-height:1.6;
-  }
-  .game-header-details{
-    font-size:.85rem;
-    color:var(--text-dim);
-    line-height:1.8;
-    white-space:pre-wrap;
-    margin-top:10px;
-    padding-top:10px;
-    border-top:1px solid var(--line);
-  }
-  @media (max-width:480px){
-    .game-header{ grid-template-columns:1fr; }
-    .game-header-thumb{ width:100%; height:140px; }
-  }
-
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:22px;
-    margin-bottom:18px;
-  }
-  .panel h2{
-    margin:0 0 16px;
-    font-size:12px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--text-dim);
-    font-weight:700;
-  }
-
-  textarea{
-    width:100%;
-    font-family:inherit;
-    font-size:14px;
-    padding:11px 13px;
-    border:1px solid var(--line);
-    border-radius:9px;
-    background:var(--panel-2);
-    color:var(--text);
-    resize:vertical;
-    min-height:80px;
-  }
-  textarea::placeholder{color:var(--text-faint);}
-  textarea:focus{ outline:none; border-color:var(--grad-b); }
-  .field{margin-bottom:14px;}
-
-  button{
-    font-family:inherit;
-    font-weight:600;
-    font-size:13.5px;
-    padding:10px 18px;
-    background:linear-gradient(90deg, var(--grad-a), var(--grad-b));
-    color:#08080c;
-    border:none;
-    border-radius:9px;
-    cursor:pointer;
-    transition:opacity .15s, transform .1s;
-  }
-  button:hover{opacity:.88;}
-  button:active{transform:translateY(1px);}
-  button:disabled{opacity:.4;cursor:not-allowed;}
-  button.ghost{
-    background:transparent;
-    color:var(--text-dim);
-    border:1px solid var(--line);
-  }
-  button.ghost:hover{color:var(--text); border-color:var(--text-faint); opacity:1;}
-
-  .post{
-    border-top:1px solid var(--line);
-    padding:16px 0;
-    display:flex;
-    gap:12px;
-  }
-  .post:first-child{border-top:none; padding-top:6px;}
-  .post-avatar{
-    width:36px; height:36px;
-    border-radius:50%;
-    object-fit:cover;
-    flex-shrink:0;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-  }
-  .post-content{min-width:0; flex:1;}
-  .post-meta{font-size:12px;color:var(--text-faint);margin-bottom:6px;display:flex;gap:10px;align-items:center;}
-  .post-body{white-space:pre-wrap;font-size:14px;color:var(--text);}
-  .avatar-xs{
-    width:20px; height:20px;
-    border-radius:50%;
-    object-fit:cover;
-    flex-shrink:0;
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    vertical-align:middle;
-  }
-  .nick-badge{
-    font-weight:700;
-    background:linear-gradient(90deg, var(--grad-warm-a), var(--grad-warm-b), var(--grad-warm-c));
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .small-link{font-size:12px;background:none;border:none;color:var(--text-faint);text-decoration:underline;cursor:pointer;padding:0;}
-  .small-link:hover{color:var(--danger);}
-  .empty{color:var(--text-faint);font-size:14px;padding:26px 0;text-align:center;}
-  footer{text-align:center;font-size:12px;color:var(--text-faint);margin-top:44px;}
-  .hidden{display:none !important;}
-  #status{font-size:13px;color:var(--text-faint);margin-bottom:14px;}
-  .nick-inline{font-size:12px;color:var(--text-faint);margin:-8px 0 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .nick-inline .nick-badge{font-size:12px;}
-  .nick-inline button{padding:3px 10px;font-size:11px;}
-  .cap-note{font-size:11.5px;color:var(--text-faint);margin-top:8px;}
-
-  .shot-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
-  .shot-btn{
-    font-size:12.5px;
-    padding:8px 14px;
-    background:transparent;
-    color:var(--text-dim);
-    border:1px dashed var(--line);
-  }
-  .shot-btn:hover{color:var(--text); border-color:var(--text-faint); opacity:1;}
-  .shot-preview{position:relative; display:inline-block;}
-  .shot-preview img{
-    height:56px; width:56px; object-fit:cover; border-radius:8px; border:1px solid var(--line); display:block;
-  }
-  .shot-preview .shot-remove{
-    position:absolute; top:-6px; right:-6px;
-    width:18px; height:18px; border-radius:50%;
-    background:var(--danger); color:#fff; border:none;
-    font-size:11px; line-height:1; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; padding:0;
-  }
-  .shot-hint{font-size:11.5px; color:var(--text-faint);}
-  .post-screenshot{
-    margin-top:10px;
-    max-width:260px;
-    max-height:200px;
-    border-radius:8px;
-    border:1px solid var(--line);
-    cursor:pointer;
-    display:block;
-  }
-  .lightbox{
-    position:fixed; inset:0; background:rgba(0,0,0,0.85);
-    display:none; align-items:center; justify-content:center;
-    z-index:1000; padding:24px; cursor:zoom-out;
-  }
-  .lightbox.open{display:flex;}
-  .lightbox img{max-width:100%; max-height:100%; border-radius:8px;}
-
-  .shots-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));
-    gap:10px;
-    margin-top:4px;
-  }
-  .shot-thumb-wrap{position:relative; border-radius:8px; overflow:hidden; aspect-ratio:1/1; border:1px solid var(--line); background:var(--panel-2);}
-  .shot-thumb-wrap img{width:100%; height:100%; object-fit:cover; display:block; cursor:pointer;}
-  .shot-thumb-del{
-    position:absolute; top:5px; right:5px;
-    width:20px; height:20px; border-radius:50%;
-    background:rgba(10,10,16,.85); color:#fff; border:1px solid var(--line);
-    font-size:11px; line-height:1; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; padding:0;
-  }
-  .shot-thumb-del:hover{background:var(--danger); border-color:var(--danger);}
-  .admin-upload-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap;}
-  .admin-badge{font-size:11px;color:var(--text-faint);letter-spacing:.05em;}
+main{padding:14px}
+.panel,.game-header{background:#27282c;border:1px solid #38393f;border-radius:6px;padding:14px;margin-bottom:14px}
+.panel>h2{font:700 .95rem Cinzel,serif;background:linear-gradient(90deg,#3b2a66,#2c2d31);color:#fff;margin:-14px -14px 14px;padding:9px 14px;border-radius:5px 5px 0 0}
+.game-header{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:start}
+.game-header-thumb{width:140px;height:90px;object-fit:cover;border-radius:5px;background:#1b1c1f}
+.game-header-title{font-weight:700;color:#fff}.game-header-desc,.game-header-details{color:#a5a6b0}
+.game-header-details{white-space:pre-wrap;margin-top:8px;padding-top:8px;border-top:1px solid #38393f}
+textarea{width:100%;min-height:90px;resize:vertical;font:inherit;color:#fff;background:#1b1c1f;border:1px solid #4a4b52;border-radius:6px;padding:8px}
+.field{margin-bottom:12px}button{padding:7px 14px}button:disabled{opacity:.4}
+.shot-row,.admin-upload-row,.nick-inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.admin-upload-row{margin:12px 0 0}
+.shot-preview,.shot-thumb-wrap{position:relative}
+.shot-preview img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.shot-remove,.shot-thumb-del{position:absolute;top:2px;right:2px;width:22px;height:22px;padding:0;border-radius:50%;background:#a32b30;color:#fff}
+.shot-hint,.admin-badge,.post-meta,.empty,#status{color:#a5a6b0;font-size:.8rem}
+.shots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.shot-thumb-wrap{aspect-ratio:1;overflow:hidden;border-radius:6px}
+.shot-thumb-wrap img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.post{display:flex;gap:12px;padding:14px 0;border-top:1px solid #38393f}
+.post-content{min-width:0;flex:1}.post-meta{display:flex;gap:10px;margin-bottom:4px}
+.post-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.post-avatar,.avatar-xs{border-radius:50%;object-fit:cover;flex-shrink:0;width:36px;height:36px}
+.avatar-xs{width:20px;height:20px}
+.post-screenshot{display:block;max-width:min(260px,100%);max-height:200px;margin-top:8px;border-radius:6px;cursor:pointer}
+.nick-badge{font-weight:700;color:#f5b642}.small-link{background:none;text-decoration:underline;padding:0}
+.empty{text-align:center;padding:18px 0}
+.lightbox{position:fixed;inset:0;z-index:1000;background:#000d;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:100%}
+@media(max-width:480px){.game-header{grid-template-columns:1fr}.game-header-thumb{width:100%;height:150px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="https://sutkutusuoyunu.github.io/downloads/">← Geri</a>
-
-  <header class="hero">
-    <p class="eyebrow" id="page-eyebrow">Süt Kutusu Oyunu</p>
-  </header>
+<div class="stars" id="stars"></div>
+<div class="shell">
+<header><h1>Süt Kutusu Oyunu</h1>
+<img class="banner" src="/banner.png" alt="Süt Kutusu Oyunu banner" onerror="this.remove()"></header>
+<nav class="bar"><a href="/">Home</a><a href="/#new">What's New</a><a href="/downloads/" aria-current="page">Downloads</a><a href="/documentation/">Forum</a><a href="/profile/">Profile</a></nav>
+<main>
+  <p><a href="/downloads/">← Geri</a></p>
+  <h2 id="page-eyebrow">Süt Kutusu Oyunu</h2>
 
   <div id="status">Bağlanıyor…</div>
 
@@ -321,12 +133,23 @@
   </div>
 
   <footer>Süt Kutusu Oyunu Forumu, tüm haklar saklı</footer>
+</main>
 </div>
 
 <div class="lightbox" id="lightbox">
   <img id="lightbox-img" src="" alt="">
 </div>
 
+<script>
+  const s = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const el = document.createElement('div');
+    el.className = 'star';
+    const sz = Math.random() * 2 + 0.5;
+    el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:-${Math.random()*4}s;`;
+    s.appendChild(el);
+  }
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
