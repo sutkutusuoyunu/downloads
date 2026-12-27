@@ -6,270 +6,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Downloads/Süt Kutusu Oyunu</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080810;color:#d8d8e0;font:15px/1.6 Inter,sans-serif}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,3s) ease-in-out infinite var(--delay,0s)}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.8}}
+a{color:#7fd4ff;text-decoration:none}a:hover{text-decoration:underline}
+.shell{position:relative;max-width:1100px;margin:20px auto;background:#202123;border:1px solid #34353a;border-radius:8px;overflow:hidden}
+header{text-align:center;padding:44px 16px;background:radial-gradient(ellipse at top,#2b1f4d,#0d0d18 70%)}
+header img{width:52px;height:52px}
+header img.banner{display:block;width:100%;height:auto;margin-top:20px;border:1px solid #38393f;border-radius:6px}
+h1{font:900 clamp(1.8rem,6vw,3.2rem)/1.2 "Cinzel Decorative",serif;background:linear-gradient(90deg,#ff4d4d,#ff9900,#ffe600,#44ff88,#00cfff,#9944ff,#ff44cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{display:flex;flex-wrap:wrap;align-items:center;background:#2c2d31;padding:0 8px;border-top:3px solid #9944ff}
+.bar>a{color:#eee;padding:11px 13px;font:600 .85rem Cinzel,serif}
+.bar>a:hover,.bar>a[aria-current]{background:#202123;text-decoration:none}
+#account{margin-left:auto;padding:6px}
+#userPill{display:none;align-items:center;gap:8px}#userPill.show{display:flex}
+#userPill img{width:26px;height:26px;border-radius:50%}
+button{font:inherit;font-size:.8rem;color:inherit;background:#3a3b41;border:0;border-radius:5px;padding:4px 10px;cursor:pointer}
+main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;padding:14px;align-items:start}
+.block{background:#27282c;border:1px solid #38393f;border-radius:6px;margin-bottom:14px;overflow:hidden}
+.block h2{font:700 .95rem Cinzel,serif;background:linear-gradient(90deg,#3b2a66,#2c2d31);padding:9px 14px;color:#fff}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid #38393f;color:inherit}
+a.row:hover{background:#303137;text-decoration:none}
+.row img{width:34px;height:34px;object-fit:contain}
+.row b{display:block;color:#fff}.row small{color:#a5a6b0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px}
+.tags span{border:1px solid #55565e;border-radius:99px;padding:2px 10px;font-size:.75rem}
+footer{text-align:center;padding:14px;background:#2c2d31;font-size:.8rem}
+dialog{margin:auto}dialog button{color:#fff}
+:focus-visible{outline:2px solid #ffe600}
+@media(max-width:760px){main{grid-template-columns:1fr}.shell{margin:0;border-radius:0}}
 
-    body {
-      background: #0d0d0d;
-      font-family: 'Roboto', sans-serif;
-      color: #ccc;
-      min-height: 100vh;
-      padding: 3rem 1.5rem;
-    }
+main{display:block}
+.hidden{display:none!important}
 
-    a { color: inherit; }
-
-    header {
-      max-width: 700px;
-      margin: 0 auto 3rem;
-    }
-
-    header a.back {
-      font-size: 0.85rem;
-      color: #555;
-      text-decoration: none;
-      letter-spacing: 1px;
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      transition: color 0.15s;
-    }
-    header a.back:hover { color: #ffe600; }
-
-    header h1 {
-      font-size: 2rem;
-      font-weight: 900;
-      background: linear-gradient(90deg, #ff4444, #ff9900, #ffe600, #44cc66, #4499ff, #aa44ff);
-      background-size: 400px 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.4rem;
-    }
-
-    header p {
-      color: #444;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .games {
-      max-width: 700px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      border-top: 1px solid #1e1e1e;
-    }
-
-    .game {
-      border-bottom: 1px solid #1e1e1e;
-      padding: 1.75rem 0;
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .game-thumb {
-      width: 120px;
-      height: 80px;
-      border-radius: 6px;
-      object-fit: cover;
-      background: #1a1a1a;
-      display: block;
-      border: 1px solid #222;
-    }
-
-    .game-thumb.placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #333;
-      font-size: 0.7rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .game-info { flex: 1; }
-
-    .game-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.3rem;
-    }
-
-    .game-desc {
-      font-size: 0.85rem;
-      color: #555;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .game-meta {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 4px;
-      border: 1px solid #2a2a2a;
-      color: #555;
-    }
-
-    .badge.ready { border-color: #ffff00; color: #ffff00; }
-    .badge.coming { border-color: #333; color: #444; }
-
-    .download-btn {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #0d0d0d;
-      background: #00ff11;
-      padding: 0.45rem 1.1rem;
-      border-radius: 4px;
-      transition: background 0.15s, transform 0.1s;
-      letter-spacing: 0.5px;
-    }
-    .download-btn:hover { background: #fff; transform: translateY(-1px); }
-
-    .download-btn.disabled {
-      background: #1a1a1a;
-      color: #333;
-      cursor: not-allowed;
-      border: 1px solid #222;
-    }
-    .download-btn.disabled:hover { transform: none; background: #1a1a1a; }
-
-    .comment-btn {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-      background: transparent;
-      padding: 0.45rem 1.1rem;
-      border-radius: 4px;
-      border: 1px solid #006eff;
-      cursor: pointer;
-      transition: border-color 0.15s, color 0.15s, transform 0.1s;
-      letter-spacing: 0.5px;
-    }
-    .comment-btn:hover { border-color: #4499ff; color: #4499ff; transform: translateY(-1px); }
-
-    .game.upcoming .game-title { color: #333; }
-    .game.upcoming .game-thumb.placeholder { opacity: 0.4; }
-
-    .dl-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .dl-modal.open { display: flex; }
-    .dl-modal-box {
-      background: #111;
-      border: 1px solid #2a2a2a;
-      border-radius: 10px;
-      max-width: 380px;
-      width: 100%;
-      padding: 2rem;
-      position: relative;
-    }
-    .dl-modal-close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: none;
-      border: none;
-      color: #555;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .dl-modal-close:hover { color: #fff; }
-    .dl-modal-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 1.4rem;
-    }
-    .dl-modal-options {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .dl-option {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      text-decoration: none;
-      border: 1px solid #262626;
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s;
-    }
-    .dl-option:hover {
-      border-color: #00ff11;
-      background: #151515;
-      transform: translateY(-1px);
-    }
-    .dl-option.disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-    .dl-option-icon {
-      font-size: 1.4rem;
-      width: 2rem;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .dl-option-text { flex: 1; }
-    .dl-option-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .dl-option-sub {
-      font-size: 0.75rem;
-      color: #555;
-      margin-top: 2px;
-    }
-
-    @media (max-width: 480px) {
-      .game { grid-template-columns: 1fr; }
-      .game-thumb { width: 100%; height: 140px; }
-    }
-  </style>
+main{padding:14px}
+.games{padding:0}
+.game{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px;border-top:1px solid #38393f}
+.game-thumb{width:140px;height:90px;object-fit:cover;border-radius:5px;background:#1b1c1f}
+.placeholder{display:flex;align-items:center;justify-content:center;color:#8a8b95;font-size:.8rem}
+.game-title{font-weight:700;color:#fff}.game-desc{color:#a5a6b0;margin-bottom:8px}
+.game-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.badge{font-size:.75rem;border:1px solid #55565e;border-radius:99px;padding:2px 10px}
+.badge.ready{border-color:#44ff88;color:#44ff88}
+.download-btn,.comment-btn{display:inline-block;font:600 .85rem Inter,sans-serif;border-radius:5px;padding:7px 14px}
+.download-btn{background:#44ff88;color:#08120c}.comment-btn{border:1px solid #00cfff}
+.download-btn.disabled{background:#3a3b41;color:#8a8b95;pointer-events:none}
+.upcoming{opacity:.7}
+.dl-modal{display:none;position:fixed;inset:0;z-index:10;background:#000b;align-items:center;justify-content:center;padding:20px}
+.dl-modal.open{display:flex}
+.dl-modal-box{position:relative;width:100%;max-width:380px;background:#27282c;border:1px solid #55565e;border-radius:8px;padding:22px}
+.dl-modal-close{position:absolute;top:10px;right:10px}
+.dl-modal-title{font-weight:700;margin-bottom:14px;padding-right:30px}
+.dl-modal-options{display:grid;gap:10px}
+.dl-option{display:block;border:1px solid #55565e;border-radius:6px;padding:10px 14px}
+.dl-option-title{font-weight:700;color:#fff}.dl-option-sub{font-size:.8rem;color:#a5a6b0}
+@media(max-width:480px){.game{grid-template-columns:1fr}.game-thumb{width:100%;height:150px}}
+</style>
 </head>
 <body>
-<style>
-  body {
-    background-image: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('background.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-  }
-</style>
-
-<header>
-  <a class="back" href="https://sutkutusuoyunu.github.io/">&#8592; Geri</a>
-  <h1>Downloads</h1>
-  <p>oyunindirmegavip</p>
-</header>
+<div class="stars" id="stars"></div>
+<div class="shell">
+<header><h1>Süt Kutusu Oyunu</h1>
+<img class="banner" src="/banner.png" alt="Süt Kutusu Oyunu banner" onerror="this.remove()"></header>
+<nav class="bar"><a href="/">Home</a><a href="/#new">What's New</a><a href="/downloads/" aria-current="page">Downloads</a><a href="/documentation/">Forum</a><a href="/profile/">Profile</a></nav>
+<main><section class="block"><h2>Downloads</h2>
+<p style="padding:8px 14px">oyunindirmegavip</p>
 
 <div class="games">
 
@@ -375,6 +180,18 @@
   </div>
 
 </div>
+</section></main>
+</div>
+<script>
+  const s = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const el = document.createElement('div');
+    el.className = 'star';
+    const sz = Math.random() * 2 + 0.5;
+    el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:-${Math.random()*4}s;`;
+    s.appendChild(el);
+  }
+</script>
 <script>
   document.querySelectorAll('.dl-modal').forEach(m => {
     m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
