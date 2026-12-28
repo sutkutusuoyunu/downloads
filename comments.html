@@ -608,6 +608,15 @@ function initComments(){
     if (!currentUser) return;
     const body = document.getElementById('comment-body').value.trim();
     if (!body && !selectedShotFile) return;
+    // Check before uploading. A fresh token picks up a just-verified address.
+    try {
+      await currentUser.reload();
+      if (currentUser.emailVerified) await currentUser.getIdToken(true);
+    } catch(e){ console.warn('reload failed', e); }
+    if (!currentUser.emailVerified){
+      alert('Yorum yazmak için e-posta adresini doğrulaman gerekiyor.');
+      return;
+    }
     const btn = document.getElementById('btn-comment');
     btn.disabled = true;
     const originalLabel = btn.textContent;
